@@ -1,0 +1,149 @@
+@charset "utf-8";
+/* CSS Document */
+/* --- RESET --- */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+body { background-color: #f0f0f0; padding: 50px 20px; }
+
+/* --- BỐ CỤC (FIX LỖI XỔ DỌC) --- */
+.flash-sale-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex; /* Đưa các phần tử nằm ngang */
+    background: #e31d1a; /* Màu đỏ chủ đạo */
+    border-radius: 12px;
+    padding: 8px;
+    overflow: hidden;
+}
+
+/* Sidebar bên trái */
+.sidebar-red {
+    width: 260px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+.badge-gold {
+    background: #ffeb3b;
+    color: #e31d1a;
+    padding: 10px 15px;
+    border-radius: 40px;
+    font-weight: 900;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.timer span {
+    background: #333;
+    color: white;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.time-label {
+    margin-top: 15px;
+    border: 2px solid #ffeb3b;
+    padding: 5px 15px;
+    border-radius: 8px;
+    color: #ffeb3b;
+    font-weight: bold;
+}
+
+.btn-blue {
+    margin-top: 20px;
+    background: #003cc5;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* --- DANH SÁCH SẢN PHẨM --- */
+.product-list {
+    flex: 1;
+    display: flex; /* Cho các card nằm ngang */
+    gap: 12px;
+    background: white;
+    padding: 15px;
+    overflow-x: auto; /* Cuộn ngang nếu màn hình nhỏ */
+}
+
+.card {
+    min-width: 220px;
+    border: 1px solid #eee;
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+.save-tag {
+    background: #6200ea;
+    color: white;
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 4px;
+    width: fit-content;
+}
+
+.p-img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    margin: 15px 0;
+}
+
+.brand { color: #999; font-size: 11px; font-weight: bold; }
+
+.name {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 8px 0;
+    height: 38px;
+    overflow: hidden;
+}
+
+.now { color: #d70018; font-size: 18px; font-weight: bold; }
+.old { color: #999; font-size: 12px; text-decoration: line-through; }
+.old small { color: #d70018; font-weight: bold; text-decoration: none; }
+
+.btn-cart {
+    margin-top: auto;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #288ad6;
+    background: white;
+    color: #288ad6;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+/* Thêm đoạn này vào phần .card trong file style.css của bạn */
+.card {
+    /* ... các code cũ ... */
+    transition: all 0.3s ease; /* Tạo độ mượt khi biến đổi */
+}
+
+.card:hover {
+    transform: translateY(-10px); /* Nhảy lên trên 10px */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /* Đổ bóng đậm hơn */
+    border-color: #d70018; /* Đổi màu viền sang đỏ */
+}
+
+/* Hiệu ứng cho nút bấm khi di chuột vào */
+.btn-cart {
+    transition: background 0.3s;
+}
+
+.btn-cart:hover {
+    background-color: #288ad6;
+    color: white !important;
+}

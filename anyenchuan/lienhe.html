@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đóng góp ý kiến</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-image: url("background.jpg");
+        background-size: cover;
+        background-position: center;
+        font-family: Arial, sans-serif;
+    }
+
+    .container {
+        width: 650px;
+        margin: 60px auto;
+        background: rgba(255, 255, 255, 0.92);
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+ } else {
+    var link = "anyennguyen6@gmail.com" + fullname + "&body=" + feedback;
+    window.google.chrome = link;
+  }
+    label {
+        font-weight: bold;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+    }
+
+    textarea {
+        resize: none;
+    }
+
+    .btn {
+        text-align: center;
+    }
+
+    button {
+        padding: 8px 18px;
+        margin: 5px;
+        cursor: pointer;
+    }
+</style>
+
+<script>
+function sendFeedback() {
+    var fullname = document.getElementById("fullname").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var phone = document.getElementById("phone").value.trim();
+    var feedback = document.getElementById("feedback").value.trim();
+
+    // kiểm tra rỗng
+    if (fullname === "" || email === "" || phone === "" || feedback === "") {
+        alert("❌ Vui lòng nhập đầy đủ tất cả thông tin.");
+        return;
+    }
+
+    // kiểm tra gmail
+    var emailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+    if (!emailRegex.test(email)) {
+        alert("❌ Gmail không hợp lệ.\nVí dụ đúng: example@gmail.com");
+        return;
+    }
+
+    // kiểm tra số điện thoại (10 số)
+    var phoneRegex = /^[0-9]{10}$/;
+    if (!phoneRegex.test(phone)) {
+        alert("❌ Số điện thoại phải đủ 10 chữ số và không chứa chữ cái.");
+        return;
+    }
+
+    var body =
+        "Họ tên: " + fullname +
+        "%0AGmail: " + email +
+        "%0ASĐT: " + phone +
+        "%0A%0ANội dung góp ý:%0A" + feedback;
+
+    var link = "mailto:admin123456@gmail.com?subject=Góp ý từ khách hàng&body=" + body;
+    window.location.href = link;
+}
+
+function resetForm() {
+    document.getElementById("fullname").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("feedback").value = "";
+}
+</script>
+
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>ĐÓNG GÓP Ý KIẾN</h1>
+
+    <label>Họ và tên:</label>
+    <input type="text" id="fullname">
+
+    <label>Gmail:</label>
+    <input type="email" id="email" placeholder="example@gmail.com">
+
+    <label>Số điện thoại:</label>
+    <input type="tel" id="phone" placeholder="0123456789">
+
+    <label>Nội dung góp ý:</label>
+    <textarea rows="7" id="feedback"></textarea>
+
+    <div class="btn">
+        <button type="button" onclick="sendFeedback()">Gửi đi</button>
+        <button type="button" onclick="resetForm()">Nhập lại</button>
+    </div>
+</div>
+
+</body>
+</html>
